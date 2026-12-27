@@ -1,0 +1,11 @@
+{
+  "name": "はじめてのブリッジ 進行と点数",
+  "short_name": "ブリッジ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f3",
+  "theme_color": "#14523f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
