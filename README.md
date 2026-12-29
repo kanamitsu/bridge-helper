@@ -9,6 +9,24 @@
 - トリックを取った人の記録（次に誰から出すかを表示）
 - 点数の自動計算と内訳（シカゴ／ラバーブリッジ）、最後の回の修正
 
+## 開き方
+`index.html` をダブルクリックすると開きます。インストールは不要です。
+
+## GitHub Pages で公開する
+1. GitHub で新しいリポジトリを作る（無料プランでは Public）。
+2. 「Add file」→「Upload files」で、`index.html`・`style.css`・`js` フォルダ・`assets` フォルダ・`icon.svg`・`manifest.webmanifest`・`README.md` を入れて Commit する（`tests` と `package.json` も入れてよい）。BGM を追加した更新では、`assets/music/` の曲ファイルもすべて含める。
+3. 「Settings」→「Pages」→ Source を「Deploy from a branch」、Branch を「main」「/(root)」にして Save する。
+4. 数分後に `https://<ユーザー名>.github.io/<リポジトリ名>/` で開ける。
+
+更新するときは、直したファイルを同じ場所に上書きでアップロードします。
+
+## Google Analytics
+`index.html` に Google Analytics 4 の測定 ID `G-JGC2DJHPF9` を設定しています。更新を公開したあと、ブリッジサイトを開き、Analytics の「リアルタイム」レポートでアクセスが届くか確認してください。
+## BGM
+画面上部の選択欄から曲を選び、再生ボタンを押すとループ再生します。スマホで音を出すには、最初に再生ボタンを押してください。選んだ曲は同じブラウザに保存されます。
+
+曲ファイルは `assets/music/`、選択と再生の処理は `js/bgm.js` にあります。曲を追加するときは MP3 を `assets/music/` に置き、`index.html` の `bgm-track` セレクトにファイル名と表示名を追加してください。公開時は `assets/music/` と `js/bgm.js` もアップロードします。
+
 ## 記録の保存
 記録は、使った端末のブラウザの中（localStorage、キーは `bridge-helper-v1`）だけに残ります。バックアップはなく、閲覧履歴やサイトデータを消すと記録も消えます。手札の入力は保存しません。
 
@@ -19,6 +37,7 @@
 | `js/advice.js` | 手札からの宣言の目安（先頭の `RULES` に基準の点） |
 | `js/content.js` | 説明文と言葉の意味 |
 | `js/app.js` | 画面と操作 |
+| `js/bgm.js` | BGM の選択と再生 |
 | `tests/` | テスト。Node.js があれば `npm test`。外部ライブラリは使っていない |
 
 ## 採用したルール
@@ -26,3 +45,12 @@
 - ラバーのボーナスは 700（2対0）/500（2対1）。途中終了は1ゲーム 300、途中の点 100（それぞれ片方だけにある場合）。
 - 入札の目安は、5枚メジャー・1NT 15〜17点を簡単にしたもの。2巡目以降、弱い手の高い宣言、ステイマン・トランスファーは扱っていない。
 - 点数の参考：Wikipedia 英語版 Bridge scoring、Chicago (bridge card game)（2026-12-27 確認）
+
+## うまく動かないとき
+- 画面が真っ白：`js` フォルダが `index.html` と同じ場所にあるか確かめる。
+- 直したのに変わらない：ページを再読み込みする（パソコンは Ctrl+F5）。
+- 「記録を保存できません」と出る：シークレットモードをやめるか、紙にも点数を控える。
+
+
+
+
