@@ -55,3 +55,5 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;border-bottom:1p
 .seat{font-weight:600;text-align:center}input{font:inherit;width:100%;min-height:44px;border:1px solid #9fb0a8;border-radius:8px;padding:6px;text-align:center}
 .compass button{min-height:56px;overflow:hidden}
 dt{font-weight:700;margin-top:10px}dd{margin:0}
+
+.bgm{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}.bgm label{font-weight:700;color:var(--main)}.bgm select{font:inherit;min-height:42px;min-width:0;width:100%;border:1px solid #9fb0a8;border-radius:8px;background:#fff;padding:5px 8px}.bgm audio{grid-column:1/-1;width:100%;height:42px}
